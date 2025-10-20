@@ -1,4 +1,5 @@
-﻿using Cassio.Produtos.Domain.Commands.Suppliers.Add;
+using Cassio.Produtos.Domain.Commands.Suppliers.Add;
+using Cassio.Produtos.Domain.Commands.Suppliers.Update;
 using Cassio.Produtos.Domain.Entities;
 using Cassio.Produtos.Infra.Data.Respositories;
 using MediatR;
@@ -29,6 +30,13 @@ namespace Cassio.Produtos.Api.Controllers
         public async Task<IEnumerable<Supplier>> ListSuppliersAsync()
         {
             return await _supplierRepository.ListAllAsync();
+        }
+
+        [HttpPut("{id}")]
+        public async Task UpdateSupplierAsync(string id, [FromBody] UpdateSupplierCommand command)
+        {
+            command.Id = id;
+            await _mediator.Send(command);
         }
     }
 }

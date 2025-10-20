@@ -33,5 +33,11 @@ namespace Cassio.Produtos.Infra.Data.Respositories
         {
             return await _context.Suppliers.FirstOrDefaultAsync(s => s.Id == id);
         }
+
+        public async Task UpdateSupplierAsync(Supplier supplier)
+        {
+            _context.Suppliers.Update(supplier);
+            await _context.SaveChangesAsync();
+        }
     }
 }

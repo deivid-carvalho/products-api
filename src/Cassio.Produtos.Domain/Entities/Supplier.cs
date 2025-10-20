@@ -18,5 +18,12 @@ namespace Cassio.Produtos.Domain.Entities
             Address = address;
             Identification = identification;
         }
+
+        public void Update(string name, Address address, Identification identification)
+        {
+            Name = name;
+            Address = address;
+            Identification = identification;
+        }
     }
 }
